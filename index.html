@@ -2,76 +2,99 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#101827">
-<title>WiiVault — Game Library</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090f1c">
+<title>WiiVault — Discover the collection</title>
 <style>
-:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--panel2:#18263d;--line:#263751;--text:#eef4ff;--muted:#9aabc4;--blue:#69a7ff;--cyan:#67e2dc;--gold:#f4c76a}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -15%,#24446a 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
-header{border-bottom:1px solid var(--line);background:#0c1525d9;backdrop-filter:blur(14px);position:sticky;top:0;z-index:5}
-.top{max-width:1180px;margin:auto;padding:17px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:11px;font-weight:850;font-size:21px;letter-spacing:-.6px}.logo{width:37px;height:37px;border-radius:12px;background:linear-gradient(135deg,#70aaff,#65e5d8);display:grid;place-items:center;color:#071322;font-size:20px}
-.badge{font-size:11px;color:var(--cyan);border:1px solid #367a7b;padding:4px 9px;border-radius:99px;letter-spacing:.5px}
-main{max-width:1180px;margin:0 auto;padding:34px 22px 70px}
-.hero{padding:30px 0 25px}.eyebrow{color:var(--cyan);font-weight:750;font-size:12px;letter-spacing:1.7px;text-transform:uppercase}
-h1{font-size:clamp(32px,5vw,51px);line-height:1.08;letter-spacing:-1.8px;margin:9px 0 12px}.hero p{max-width:650px;color:var(--muted);margin:0}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:24px 0 29px}.stat{background:linear-gradient(145deg,#17263c,#111b2d);border:1px solid var(--line);border-radius:15px;padding:16px 18px}.stat strong{display:block;font-size:23px}.stat span{font-size:12px;color:var(--muted)}
-.toolbar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:18px}.search{flex:1;min-width:210px;background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:12px 14px;color:var(--text);font:inherit;outline:none}.search:focus{border-color:var(--blue)}.tabs{display:flex;gap:7px;flex-wrap:wrap}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:10px;padding:10px 14px;font:inherit;cursor:pointer}.tab.active{background:#24466e;color:white;border-color:#467fc0}
-.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:20px 0 14px}.sectionhead h2{margin:0;font-size:21px}.sectionhead span{color:var(--muted);font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:15px}
-.card{overflow:hidden;background:linear-gradient(155deg,#17253a,#111b2c);border:1px solid var(--line);border-radius:16px;transition:.18s}.card:hover{transform:translateY(-3px);border-color:#4b79ad}
-.cover{height:145px;background:linear-gradient(135deg,#1c3552,#15243a);display:grid;place-items:center;overflow:hidden;position:relative}.cover img{width:100%;height:100%;object-fit:cover}.cover .fallback{font-size:38px;opacity:.8}.kind{position:absolute;top:10px;left:10px;background:#071322d9;border:1px solid #45617d;border-radius:7px;padding:4px 8px;font-size:10px;text-transform:uppercase;letter-spacing:.8px}
-.info{padding:14px}.info h3{margin:0 0 5px;font-size:17px}.desc{font-size:12px;color:var(--muted);min-height:36px;margin:0 0 12px}.meta{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:10px;color:var(--muted);font-size:11px}.creator{color:#d7e6ff}.download{display:inline-block;margin-top:12px;background:#2c5d91;color:#fff;text-decoration:none;padding:8px 11px;border-radius:8px;font-size:12px;font-weight:700}.download:hover{background:#3977b7}
-.empty{padding:38px 18px;text-align:center;border:1px dashed #3b506d;border-radius:15px;color:var(--muted);grid-column:1/-1}.empty b{display:block;color:var(--text);font-size:17px;margin-bottom:5px}
-.notice{margin-top:27px;padding:15px 17px;border:1px solid #806b3c;background:#2a2418;border-radius:12px;color:#e8d6aa;font-size:12px}.notice strong{color:#ffe1a0}
-footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;text-align:center;padding:22px}
-@media(max-width:600px){.top{padding:13px 16px}main{padding:24px 16px 50px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:18px}.stat span{font-size:10px}.badge{display:none}}
+:root{color-scheme:dark;--bg:#080e1a;--surface:#101a2b;--surface2:#16243a;--line:#263954;--text:#f1f6ff;--muted:#9bacc5;--blue:#72aaff;--mint:#6ce3d5;--shadow:0 18px 50px #0005}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 82% -10%,#21466c 0,transparent 36%),radial-gradient(ellipse at -10% 30%,#15294a 0,transparent 30%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+header{position:sticky;top:0;z-index:5;background:#091321dc;backdrop-filter:blur(18px);border-bottom:1px solid #263954}
+.top{max-width:1200px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:21px;letter-spacing:-.7px}.logo{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#77b4ff,#6ce3d5);color:#071323;display:grid;place-items:center;font-weight:950;box-shadow:0 5px 20px #5eafff40}
+.header-right{color:var(--muted);font-size:12px;letter-spacing:.7px}
+main{max-width:1200px;margin:auto;padding:34px 22px 70px}
+.hero{padding:25px 0 20px}.eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--mint);font-weight:800}
+h1{font-size:clamp(34px,5.5vw,58px);line-height:1.04;letter-spacing:-2.4px;margin:10px 0 12px}.hero p{max-width:650px;color:var(--muted);margin:0;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin:24px 0 30px}.stat{border:1px solid var(--line);background:linear-gradient(145deg,#172740d9,#101a2b);border-radius:16px;padding:15px 18px;box-shadow:0 8px 25px #0002}.stat strong{display:block;font-size:23px;letter-spacing:-.5px}.stat span{color:var(--muted);font-size:10px;letter-spacing:1.2px;font-weight:750}
+.toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}.search-wrap{flex:1;min-width:220px;position:relative}.search-wrap:before{content:"⌕";position:absolute;left:14px;top:7px;font-size:23px;color:var(--muted)}.search{width:100%;padding:12px 15px 12px 42px;border:1px solid var(--line);border-radius:12px;background:#101a2b;color:var(--text);font:inherit;outline:none}.search:focus{border-color:var(--blue);box-shadow:0 0 0 3px #72aaff18}
+.tabs{display:flex;gap:7px;flex-wrap:wrap}.tab{cursor:pointer;border:1px solid var(--line);background:#101a2b;color:var(--muted);padding:10px 14px;border-radius:10px;font:inherit;font-size:13px;transition:.15s}.tab:hover{color:var(--text);border-color:#52749d}.tab.active{background:linear-gradient(135deg,#315f91,#254a70);border-color:#5a91c8;color:white;box-shadow:0 5px 15px #214c7940}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;margin:22px 0 14px;gap:12px}.sectionhead h2{margin:0;font-size:21px;letter-spacing:-.5px}.sectionhead span{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:16px}
+.card{overflow:hidden;border:1px solid var(--line);border-radius:17px;background:linear-gradient(155deg,#17263b,#101a2b);box-shadow:0 8px 24px #0002;transition:transform .18s,border-color .18s,box-shadow .18s}.card:hover{transform:translateY(-4px);border-color:#527da9;box-shadow:var(--shadow)}
+.cover{height:155px;position:relative;overflow:hidden;background:linear-gradient(135deg,#203b5c,#14243b);display:grid;place-items:center}.cover img{width:100%;height:100%;object-fit:cover;transition:transform .3s}.card:hover .cover img{transform:scale(1.045)}.fallback{font-size:43px;opacity:.85}.kind{position:absolute;top:11px;left:11px;padding:5px 9px;border:1px solid #a9c9e255;border-radius:7px;background:#071321d9;color:#eaf4ff;text-transform:uppercase;font-size:9px;letter-spacing:1px;font-weight:800}
+.info{padding:14px}.title-button{display:block;width:100%;padding:0;border:0;background:none;text-align:left;color:var(--text);font:800 17px/1.25 inherit;cursor:pointer;letter-spacing:-.25px}.title-button:hover{color:var(--blue)}.desc{margin:7px 0 13px;color:var(--muted);font-size:12px;min-height:34px}.meta{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:10px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}.creator{color:#d8e8ff}.open-hint{font-size:10px;color:var(--blue);margin-top:10px;font-weight:750;letter-spacing:.3px}
+.empty{grid-column:1/-1;text-align:center;padding:42px 18px;border:1px dashed #3a5272;border-radius:16px;color:var(--muted)}.empty b{display:block;color:var(--text);font-size:17px;margin-bottom:5px}
+footer{border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:12px;padding:23px}
+.modal-backdrop{position:fixed;inset:0;z-index:20;background:#020712c9;backdrop-filter:blur(8px);display:none;align-items:center;justify-content:center;padding:18px}.modal-backdrop.show{display:flex}.modal{width:min(760px,100%);max-height:min(90vh,850px);overflow:auto;background:linear-gradient(155deg,#192b44,#0e192a);border:1px solid #38516f;border-radius:20px;box-shadow:0 30px 100px #0009;position:relative}.modal-image{width:100%;height:clamp(210px,38vw,340px);object-fit:cover;display:block;background:linear-gradient(135deg,#203b5c,#14243b)}.modal-body{padding:22px 24px 25px}.modal-kicker{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--mint);font-weight:850}.modal h2{font-size:clamp(24px,4vw,34px);line-height:1.12;margin:7px 0 9px;letter-spacing:-1px}.modal-desc{color:#c1cee0;margin:0 0 18px;white-space:pre-wrap}.modal-meta{display:flex;gap:20px;flex-wrap:wrap;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:14px}.modal-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:19px}.download{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(135deg,#4385c5,#2d639a);border:1px solid #78b3e7;color:white;text-decoration:none;padding:11px 16px;border-radius:10px;font-weight:800;font-size:13px}.download:hover{filter:brightness(1.12)}.close{position:absolute;right:12px;top:12px;width:39px;height:39px;border:1px solid #ffffff55;border-radius:50%;background:#071321d9;color:white;font-size:22px;cursor:pointer;z-index:2}.close:hover{background:#263f5e}
+@media(max-width:620px){.top{padding:12px 16px}.header-right{display:none}main{padding:24px 16px 50px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:18px}.stat span{font-size:9px}.tabs{width:100%}.tab{flex:1;padding:9px 8px}.modal-body{padding:18px}.grid{grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:12px}}
 </style>
 </head>
 <body>
-<header><div class="top"><div class="brand"><div class="logo">W</div>WiiVault</div><div class="badge">COMMUNITY LIBRARY</div></div></header>
+<header><div class="top"><div class="brand"><div class="logo">W</div>WiiVault</div><div class="header-right">THE COMMUNITY GAME COLLECTION</div></div></header>
 <main>
-<section class="hero"><div class="eyebrow">Your collection, organized</div><h1>Explore the Wii library.</h1><p>Discover games, emulators, and community creations collected in one place.</p></section>
+<section class="hero"><div class="eyebrow">Explore • Discover • Play</div><h1>Your next adventure<br>starts here.</h1><p>Explore a growing collection of Wii games, emulators, and community creations.</p></section>
 <section class="stats">
- <div class="stat"><strong id="totalItems">0</strong><span>LIBRARY ITEMS</span></div>
- <div class="stat"><strong id="totalStorage">0 MB</strong><span>ESTIMATED DOWNLOAD SIZE</span></div>
+ <div class="stat"><strong id="totalItems">0</strong><span>COLLECTION ITEMS</span></div>
+ <div class="stat"><strong id="totalStorage">0 MB</strong><span>ESTIMATED COLLECTION SIZE</span></div>
  <div class="stat"><strong id="totalCreators">0</strong><span>CREATORS</span></div>
 </section>
-<div class="toolbar"><input id="search" class="search" type="search" placeholder="Search titles, creators, or descriptions…" aria-label="Search library"><div class="tabs"><button class="tab active" data-type="all">Everything</button><button class="tab" data-type="game">Games</button><button class="tab" data-type="emulator">Emulators</button><button class="tab" data-type="hack">Hacks / Mods</button></div></div>
-<div class="sectionhead"><h2 id="sectionTitle">All library items</h2><span id="resultCount">0 items</span></div>
-<div id="grid" class="grid"><div class="empty"><b>Loading your library…</b>Getting the library ready…</div></div>
-<div class="notice"><strong>Sharing policy:</strong> Downloads are provided only where the uploader has permission to share them. Commercial game files should not be distributed without the rights holder’s authorization. Follow the license and permissions for every file you add.</div>
+<div class="toolbar"><div class="search-wrap"><input id="search" class="search" type="search" placeholder="Search the collection…" aria-label="Search collection"></div><div class="tabs"><button class="tab active" data-type="all">All</button><button class="tab" data-type="game">Games</button><button class="tab" data-type="emulator">Emulators</button><button class="tab" data-type="hack">Hacks & Mods</button></div></div>
+<div class="sectionhead"><h2 id="sectionTitle">Featured collection</h2><span id="resultCount">0 items</span></div>
+<div id="grid" class="grid"><div class="empty"><b>Loading collection…</b></div></div>
 </main>
-<footer>WiiVault · A community catalog for games, emulators, and mods</footer>
+<footer>WiiVault · Discover something new.</footer>
+<div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+ <div class="modal"><button class="close" id="closeModal" aria-label="Close">×</button><img id="modalImage" class="modal-image" alt=""><div class="modal-body"><div id="modalKicker" class="modal-kicker"></div><h2 id="modalTitle"></h2><p id="modalDescription" class="modal-desc"></p><div class="modal-meta"><span id="modalCreator"></span><span id="modalSize"></span></div><div class="modal-actions" id="modalActions"></div></div></div>
+</div>
 <script>
-let entries=[], activeType='all';
+let entries=[],activeType='all';
 const $=s=>document.querySelector(s);
-function sizeLabel(bytes){if(!bytes||bytes<=0)return 'Size not set';const units=['B','KB','MB','GB'];let n=bytes,i=0;while(n>=1024&&i<3){n/=1024;i++}return `${n>=10||i===0?n.toFixed(0):n.toFixed(1)} ${units[i]}`}
-function totalSize(){return entries.reduce((sum,e)=>sum+(Number(e.sizeBytes)||0),0)}
+function sizeLabel(bytes){if(!bytes||bytes<=0)return 'Size unavailable';const u=['B','KB','MB','GB'];let n=bytes,i=0;while(n>=1024&&i<3){n/=1024;i++}return `${n>=10||i===0?n.toFixed(0):n.toFixed(1)} ${u[i]}`}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function kindName(t){return ({game:'Wii Game',emulator:'Emulator',hack:'Hack / Mod'})[t]||'Collection item'}
 function render(){
  const q=$('#search').value.trim().toLowerCase();
  const filtered=entries.filter(e=>(activeType==='all'||e.type===activeType)&&[e.title,e.creator,e.description,e.type].join(' ').toLowerCase().includes(q));
- $('#sectionTitle').textContent=activeType==='all'?'All library items':({game:'Wii games',emulator:'Emulators',hack:'Hacks & mods'}[activeType]);
+ $('#sectionTitle').textContent=activeType==='all'?'Featured collection':({game:'Wii games',emulator:'Emulators',hack:'Hacks & mods'}[activeType]);
  $('#resultCount').textContent=`${filtered.length} item${filtered.length===1?'':'s'}`;
- $('#grid').innerHTML=filtered.length?filtered.map(e=>{
- const label={game:'Game',emulator:'Emulator',hack:'Hack / Mod'}[e.type]||'Item';
- const img=e.image?`<img src="${e.image}" alt="">`:`<div class="fallback">${e.type==='game'?'🎮':e.type==='emulator'?'🕹️':'🧩'}</div>`;
- const href=e.file?`<a class="download" href="${e.file}" download>Download file ↗</a>`:'';
- return `<article class="card"><div class="cover">${img}<span class="kind">${label}</span></div><div class="info"><h3>${escapeHtml(e.title)}</h3><p class="desc">${escapeHtml(e.description||'No description added yet.')}</p><div class="meta"><span class="creator">By ${escapeHtml(e.creator||'Unknown creator')}</span><span>${sizeLabel(Number(e.sizeBytes)||0)}</span></div>${href}</div></article>`;
- }).join(''):'<div class="empty"><b>No items found</b>Try a different search or browse another category.</div>';
+ $('#grid').innerHTML=filtered.length?filtered.map((e,i)=>{
+ const image=e.image?`<img src="${esc(e.image)}" alt="${esc(e.title)} cover" onerror="this.remove()">`:`<div class="fallback">${e.type==='game'?'🎮':e.type==='emulator'?'🕹️':'🧩'}</div>`;
+ return `<article class="card"><div class="cover">${image}<span class="kind">${kindName(e.type)}</span></div><div class="info"><button class="title-button" data-entry="${esc(e.id)}">${esc(e.title)}</button><p class="desc">${esc(e.description||'Explore this collection item.')}</p><div class="meta"><span class="creator">By ${esc(e.creator||'Unknown creator')}</span><span>${sizeLabel(Number(e.sizeBytes)||0)}</span></div><div class="open-hint">VIEW DETAILS&nbsp; ↗</div></div></article>`;
+ }).join(''):'<div class="empty"><b>Nothing found</b>Try another search or choose a different category.</div>';
+ $('#grid').querySelectorAll('[data-entry]').forEach(b=>b.addEventListener('click',()=>openDetails(entries.find(e=>String(e.id)===b.dataset.entry))));
 }
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function openDetails(e){
+ if(!e)return;
+ const img=$('#modalImage');
+ img.src=e.image||'';img.alt=(e.title||'')+' cover';
+ img.style.display=e.image?'block':'none';
+ $('#modalKicker').textContent=kindName(e.type);
+ $('#modalTitle').textContent=e.title||'Untitled';
+ $('#modalDescription').textContent=e.description||'No description available.';
+ $('#modalCreator').textContent='Creator: '+(e.creator||'Unknown creator');
+ $('#modalSize').textContent='Estimated size: '+sizeLabel(Number(e.sizeBytes)||0);
+ const actions=$('#modalActions');actions.innerHTML='';
+ if(e.file){const a=document.createElement('a');a.className='download';a.href=e.file;a.textContent='↓  Download';a.setAttribute('download','');actions.appendChild(a)}
+ else {const note=document.createElement('span');note.style.color='var(--muted)';note.style.fontSize='12px';note.textContent='No download is currently available.';actions.appendChild(note)}
+ $('#modalBackdrop').classList.add('show');document.body.style.overflow='hidden';$('#closeModal').focus();
+}
+function closeDetails(){$('#modalBackdrop').classList.remove('show');document.body.style.overflow=''}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeType=b.dataset.type;render()}));
+$('#search').addEventListener('input',render);
+$('#closeModal').addEventListener('click',closeDetails);
+$('#modalBackdrop').addEventListener('click',e=>{if(e.target===$('#modalBackdrop'))closeDetails()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDetails()});
 async function init(){
  try{
- const res=await fetch('./catalog.json');if(!res.ok)throw new Error('catalog.json not found');
- const data=await res.json();entries=Array.isArray(data.items)?data.items:[];
- $('#totalItems').textContent=entries.length;
- $('#totalStorage').textContent=sizeLabel(totalSize());
- $('#totalCreators').textContent=new Set(entries.map(e=>(e.creator||'').trim()).filter(Boolean)).size;
- render();
- }catch(err){$('#grid').innerHTML='<div class="empty"><b>The library is temporarily unavailable</b>Please try again in a little while.</div>'}
+  const r=await fetch('./catalog.json');if(!r.ok)throw new Error();
+  const data=await r.json();entries=Array.isArray(data.items)?data.items:[];
+  $('#totalItems').textContent=entries.length;
+  $('#totalStorage').textContent=sizeLabel(entries.reduce((s,e)=>s+(Number(e.sizeBytes)||0),0));
+  $('#totalCreators').textContent=new Set(entries.map(e=>(e.creator||'').trim()).filter(Boolean)).size;
+  render();
+ }catch(e){$('#grid').innerHTML='<div class="empty"><b>Collection unavailable</b>Please try again later.</div>'}
 }
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeType=b.dataset.type;render()}));
-$('#search').addEventListener('input',render);init();
+init();
 </script>
-</body></html>
+</body>
+</html>
