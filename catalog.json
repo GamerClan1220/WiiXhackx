@@ -8,8 +8,8 @@
       "creator": "Nintendo",
       "description": "Explore a old, classic, retro Mario game!",
       "image": "images/SM64.jpeg",
-      "file": "games/",
-      "sizeBytes": 0
+      "file": "games/Super_Mario_64.z64",
+      "sizeBytes": 8
     },
     {
       "id": "example-emulator",
