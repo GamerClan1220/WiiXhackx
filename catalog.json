@@ -10,28 +10,6 @@
       "image": "images/SM64.jpeg",
       "file": "games/Super_Mario_64.z64",
       "sizeBytes": 8
-    },
-    {
-      "id": "example-emulator",
-      "type": "emulator",
-      "title": "Example Emulator",
-      "titleFile": "titles/example-emulator.txt",
-      "creator": "Emulator creator",
-      "description": "Example emulator listing. Add its official download file or project page.",
-      "image": "images/example-emulator.jpg",
-      "file": "emulators/example-emulator.zip",
-      "sizeBytes": 0
-    },
-    {
-      "id": "example-hack",
-      "type": "hack",
-      "title": "Example Wii Hack",
-      "titleFile": "titles/example-wii-hack.txt",
-      "creator": "Mod creator",
-      "description": "Example mod listing. Share only files you have permission to distribute.",
-      "image": "images/example-wii-hack.jpg",
-      "file": "hacks/example-wii-hack.zip",
-      "sizeBytes": 0
     }
   ]
 }
