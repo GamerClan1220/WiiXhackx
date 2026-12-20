@@ -1,14 +1,14 @@
 {
   "items": [
     {
-      "id": "example-homebrew-game",
+      "id": "Mario",
       "type": "game",
-      "title": "Example Homebrew Game",
+      "title": "Super Mario 64",
       "titleFile": "titles/example-homebrew-game.txt",
-      "creator": "Your name here",
-      "description": "Replace this example with a homebrew or public-domain game you are permitted to share.",
+      "creator": "Nintendo",
+      "description": "Explore a old, classic, retro Mario game!",
       "image": "images/example-homebrew-game.jpg",
-      "file": "games/example-homebrew-game.zip",
+      "file": "games/",
       "sizeBytes": 0
     },
     {
