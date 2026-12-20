@@ -4,10 +4,10 @@
       "id": "Mario",
       "type": "game",
       "title": "Super Mario 64",
-      "titleFile": "titles/example-homebrew-game.txt",
+      "titleFile": "titles/Super_Mario_64.txt",
       "creator": "Nintendo",
       "description": "Explore a old, classic, retro Mario game!",
-      "image": "images/example-homebrew-game.jpg",
+      "image": "images/SM64.jpeg",
       "file": "games/",
       "sizeBytes": 0
     },
