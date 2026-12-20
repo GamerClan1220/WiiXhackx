@@ -31,7 +31,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;text-a
 <body>
 <header><div class="top"><div class="brand"><div class="logo">W</div>WiiVault</div><div class="badge">COMMUNITY LIBRARY</div></div></header>
 <main>
-<section class="hero"><div class="eyebrow">Your collection, organized</div><h1>Explore the Wii library.</h1><p>Browse games, emulators, and community-made hacks in one clean place. Add an entry to the catalog and its card appears automatically.</p></section>
+<section class="hero"><div class="eyebrow">Your collection, organized</div><h1>Explore the Wii library.</h1><p>Discover games, emulators, and community creations collected in one place.</p></section>
 <section class="stats">
  <div class="stat"><strong id="totalItems">0</strong><span>LIBRARY ITEMS</span></div>
  <div class="stat"><strong id="totalStorage">0 MB</strong><span>ESTIMATED DOWNLOAD SIZE</span></div>
@@ -39,8 +39,8 @@ footer{border-top:1px solid var(--line);color:var(--muted);font-size:12px;text-a
 </section>
 <div class="toolbar"><input id="search" class="search" type="search" placeholder="Search titles, creators, or descriptions…" aria-label="Search library"><div class="tabs"><button class="tab active" data-type="all">Everything</button><button class="tab" data-type="game">Games</button><button class="tab" data-type="emulator">Emulators</button><button class="tab" data-type="hack">Hacks / Mods</button></div></div>
 <div class="sectionhead"><h2 id="sectionTitle">All library items</h2><span id="resultCount">0 items</span></div>
-<div id="grid" class="grid"><div class="empty"><b>Loading your library…</b>Reading catalog.json</div></div>
-<div class="notice"><strong>Copyright & safety:</strong> Only upload games you have the legal right to distribute, such as homebrew or public-domain releases. This starter site does not include commercial Wii game ROMs or copyrighted game downloads. Follow the license and permissions for every file you add.</div>
+<div id="grid" class="grid"><div class="empty"><b>Loading your library…</b>Getting the library ready…</div></div>
+<div class="notice"><strong>Sharing policy:</strong> Downloads are provided only where the uploader has permission to share them. Commercial game files should not be distributed without the rights holder’s authorization. Follow the license and permissions for every file you add.</div>
 </main>
 <footer>WiiVault · A community catalog for games, emulators, and mods</footer>
 <script>
@@ -58,7 +58,7 @@ function render(){
  const img=e.image?`<img src="${e.image}" alt="">`:`<div class="fallback">${e.type==='game'?'🎮':e.type==='emulator'?'🕹️':'🧩'}</div>`;
  const href=e.file?`<a class="download" href="${e.file}" download>Download file ↗</a>`:'';
  return `<article class="card"><div class="cover">${img}<span class="kind">${label}</span></div><div class="info"><h3>${escapeHtml(e.title)}</h3><p class="desc">${escapeHtml(e.description||'No description added yet.')}</p><div class="meta"><span class="creator">By ${escapeHtml(e.creator||'Unknown creator')}</span><span>${sizeLabel(Number(e.sizeBytes)||0)}</span></div>${href}</div></article>`;
- }).join(''):'<div class="empty"><b>No items found</b>Try another search or add an entry to catalog.json.</div>';
+ }).join(''):'<div class="empty"><b>No items found</b>Try a different search or browse another category.</div>';
 }
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 async function init(){
@@ -69,7 +69,7 @@ async function init(){
  $('#totalStorage').textContent=sizeLabel(totalSize());
  $('#totalCreators').textContent=new Set(entries.map(e=>(e.creator||'').trim()).filter(Boolean)).size;
  render();
- }catch(err){$('#grid').innerHTML='<div class="empty"><b>Could not load catalog.json</b>Make sure index.html and catalog.json are in the same folder and that you opened the published GitHub Pages website.</div>'}
+ }catch(err){$('#grid').innerHTML='<div class="empty"><b>The library is temporarily unavailable</b>Please try again in a little while.</div>'}
 }
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');activeType=b.dataset.type;render()}));
 $('#search').addEventListener('input',render);init();
